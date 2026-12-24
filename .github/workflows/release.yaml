@@ -1,0 +1,33 @@
+on:
+  workflow_run:
+    workflows: [R-CMD-check]
+    types: [completed]
+    branches: [main]
+
+name: Release
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Create release if the version is new
+        run: |
+          version=$(awk '/^Version:/ {print $2}' DESCRIPTION)
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "v$version already released"
+            exit 0
+          fi
+          awk -v v="$version" '/^# / {if (p) exit; if ($NF == v) {p = 1; next}} p' NEWS.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "No NEWS.md entry for $version"; exit 1; }
+          gh release create "v$version" --target "$SHA" --title "phruta $version" --notes-file notes.md

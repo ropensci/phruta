@@ -17,6 +17,7 @@
 #'        species name listed in GenBank. Second, \code{Ti} including the title
 #'        of the accession in GenBank. Third, \code{Acc} listing the accession
 #'        number. Fourth, \code{gene} including the name of the target gene.
+#'        Fifth, \code{Length} with the sequence length in base pairs.
 #'
 #' @keywords internal
 #'
@@ -60,7 +61,8 @@ acc.retrieve <- function(organism,
       doc <- reutils::content(recs_summ)
       xml_data <- XML::xmlToList(doc)
       do.call(rbind.data.frame, lapply(xml_data, function(y){
-        cbind.data.frame('Ti' = y[[3]][[1]], "Acc" = y[[2]][[1]])
+        cbind.data.frame('Ti' = y[[3]][[1]], "Acc" = y[[2]][[1]],
+                         "Length" = as.numeric(y[[10]][[1]]))
       }))
     }, error = function(e){})
   }
@@ -115,6 +117,7 @@ acc.retrieve <- function(organism,
     Species <- sapply(AccDS[,1], function(z) paste(strsplit(z, " ")[[1]][1:2], collapse = " " ))
     AccDS <- cbind.data.frame(Species, AccDS)
     if (!is.null(gene)) {AccDS$gene <- gene}
+    AccDS <- AccDS[, c(setdiff(names(AccDS), "Length"), "Length")]
     row.names(AccDS) <- NULL
 
     if (speciesLevel) {

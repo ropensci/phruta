@@ -13,7 +13,8 @@ curate.sequences.core(
   removeOutliers,
   minSeqs,
   threshold,
-  ranks
+  ranks,
+  taxonomy = NULL
 )
 }
 \arguments{

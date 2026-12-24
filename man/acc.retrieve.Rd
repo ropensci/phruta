@@ -33,6 +33,7 @@ includes the following columns. First, \code{Species} with the
 species name listed in GenBank. Second, \code{Ti} including the title
 of the accession in GenBank. Third, \code{Acc} listing the accession
 number. Fourth, \code{gene} including the name of the target gene.
+Fifth, \code{Length} with the sequence length in base pairs.
 }
 \description{
 Retrieve accession numbers and titles for searches in genbank. This function

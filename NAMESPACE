@@ -50,10 +50,7 @@ importFrom(ips,
 )
 importFrom(methods,as)
 importFrom(pbapply,pblapply)
-importFrom(rgbif,
-  name_backbone,
-  name_usage
-)
+importFrom(rgbif,name_backbone)
 importFrom(taxize,classification)
 importFrom(utils,
   download.file,
