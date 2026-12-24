@@ -1,3 +1,6 @@
+# phruta 0.4.0
+New function `tree.dating.iqtree()` dates the tree from `tree.iqtree()` with least-squares dating, using a table of calibrations with their sources.
+
 # phruta 0.3.0
 - New function tree.iqtree() infers the combined tree, the gene trees and gene concordance factors with IQ-TREE.
 - sq.retrieve.indirect() no longer stops when GenBank fails to return a sequence.
