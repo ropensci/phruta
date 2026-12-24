@@ -51,19 +51,15 @@ acc.retrieve <- function(organism,
   if (is.null(gene) & speciesLevel ) {stop("\nPlease provide the name of a gene region or disable the species-level filtering")}
 
   x <- NULL
-  get_gene = function(x, search, nObs){
+  get_gene = function(x, search){
     tryCatch({
-      recs_summ <- if (nObs == 1) {
-       reutils::efetch(search,
-                      rettype = "docsum",
-                      retmode = "text")
-      }else{
-      reutils::efetch(search,
+      recs_summ <- reutils::efetch(db = "nuccore",
+                      querykey = search$QueryKey,
+                      webenv = search$WebEnv,
                       rettype = "docsum",
                       retmode = "text",
                       retstart = x,
                       retmax = by)
-      }
       doc <- reutils::content(recs_summ)
       xml_data <- XML::xmlToList(doc)
       do.call(rbind.data.frame, lapply(xml_data, function(y){
@@ -88,7 +84,13 @@ acc.retrieve <- function(organism,
 
 
   xml <- content(base.search, "xml")
-  count <- as.numeric(XML::xmlToList(xml)$Count)
+  search <- XML::xmlToList(xml)
+  count <- as.numeric(search$Count)
+
+  # GenBank ignores the names that it does not have
+  absent <- unlist(search$ErrorList)
+  if (!acc.num && (all(paste0(organism, "[orgn]") %in% absent) ||
+                   (!is.null(gene) && all(paste0(gene, "[TITL]") %in% absent)))) count <- 0
 
   if (count > 0) {
     if (!acc.num) {
@@ -113,14 +115,14 @@ acc.retrieve <- function(organism,
                      .packages = "reutils",
                      .options.snow = opts
                      ,.combine = 'rbind'
-    ) %dopar% get_gene(x, search = base.search, nObs = count)
+    ) %dopar% get_gene(x, search = search)
     stopCluster(cl)
     } else {
 
       # Linux, Windows, and any other platform fall back to pblapply
       AccDS <- pblapply(cuts, function(x){
-        get_gene(x, search = base.search, nObs = count
-        )})
+        get_gene(x, search = search)
+      })
       AccDS <- do.call(rbind, AccDS)
     }
 

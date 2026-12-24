@@ -21,3 +21,14 @@ test_that("Several gene names and clades can be combined", {
   expect_setequal(all$Acc, one$Acc)
   expect_equal(unique(all$gene), "CYTB")
 })
+
+test_that("Names that are not in GenBank are ignored", {
+  skip_if_offline()
+  skip_on_ci()
+  both <- acc.table.retrieve(clades = c("Phoca largha", "Notagenus"), genes = "cytb",
+                             speciesLevel = FALSE, combine = TRUE)
+  one <- acc.table.retrieve(clades = "Phoca largha", genes = "cytb", speciesLevel = FALSE)
+  none <- acc.table.retrieve(clades = "Notagenus", genes = "cytb", speciesLevel = FALSE)
+  expect_setequal(both$Acc, one$Acc)
+  expect_equal(NROW(none), 0)
+})
