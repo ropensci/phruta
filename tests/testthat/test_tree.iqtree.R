@@ -33,6 +33,7 @@ test_that("Combined and gene trees are inferred", {
   expect_true(ape::is.monophyletic(ape::unroot(res$tree),
                                    paste0("Species_", letters[1:3])))
   expect_true(any(grepl("/", res$concordance$node.label)))
+  expect_length(ape::read.tree("3.Phylogeny/concat.ufboot"), 1000)
 })
 
 unlink("3.Phylogeny", recursive = TRUE)

@@ -75,7 +75,7 @@ tree.iqtree <- function(folder = "2.Alignments",
   }
 
   run("-p", "3.Phylogeny/genes", "--prefix", "3.Phylogeny/concat",
-      "-B", Bootstrap, "-T", threads,
+      "-B", Bootstrap, "--wbtl", "-T", threads,
       if (!is.null(outgroup)) c("-o", paste(outgroup, collapse = ",")))
   res <- list(tree = read.tree("3.Phylogeny/concat.treefile"),
               gene.trees = NULL, concordance = NULL)

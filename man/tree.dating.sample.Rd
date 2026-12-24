@@ -8,9 +8,11 @@ tree.dating.sample(
   outgroup,
   trees = NULL,
   tree = NULL,
+  boot.trees = NULL,
   sites = NULL,
   replicates = 100,
   clock.sd = 0.2,
+  min.nodes = 2,
   folder = "3.Phylogeny",
   taxonomyFolder = "1.CuratedSequences",
   iqtree_exec = "iqtree3",
@@ -21,12 +23,18 @@ tree.dating.sample(
 \item{outgroup}{Species in the outgroup, used to root the tree (character).}
 
 \item{trees}{Published dated trees (\code{phylo} or \code{multiPhylo}) with
-species as tips. If \code{NULL}, the family-level tree from
-Scholl and Wiens (2016) is used.}
+species or genera as tips. If \code{NULL}, the family-level tree
+from Scholl and Wiens (2016) is used.}
 
 \item{tree}{Tree to be dated (\code{phylo}), with branch lengths in
 substitutions per site. If \code{NULL}, the tree from
 \code{tree.iqtree} or \code{tree.raxml} is used.}
+
+\item{boot.trees}{Bootstrap trees with branch lengths (\code{multiPhylo}). If
+\code{tree} and \code{boot.trees} are \code{NULL}, the
+bootstrap trees from \code{tree.iqtree} are used. Without
+bootstrap trees, the relationships are the same in all the
+replicates.}
 
 \item{sites}{Number of sites in the alignment (numeric). Only needed if
 \code{tree} is provided.}
@@ -35,6 +43,9 @@ substitutions per site. If \code{NULL}, the tree from
 
 \item{clock.sd}{Variation in rates among branches, as the standard deviation
 of a lognormal distribution with a mean of one (numeric).}
+
+\item{min.nodes}{Minimum number of nodes that a published tree must share with
+the tree (numeric).}
 
 \item{folder}{Name of the folder with the output of \code{tree.iqtree} or
 \code{tree.raxml} (character).}
@@ -49,16 +60,19 @@ used if \code{trees} is \code{NULL} (character).}
 \value{
 A list with the dated tree (\code{tree}, median ages), all the dated
 trees (\code{trees}), the median age and 95\\% interval of each node
-(\code{ages}), and the ages taken from each published tree
-(\code{calibrations}). Nodes are numbered as in \code{tree}.
+(\code{ages}), and the ages used in each replicate
+(\code{calibrations}). Nodes are numbered as in \code{tree}. The age
+of a node is the age of the common ancestor of its species in each
+dated tree, and \code{support} is the proportion of the dated trees
+with that node.
 }
 \description{
 Dates a tree using the ages of the nodes that it shares with published dated
-trees. In each replicate, the ages come from one published tree chosen at
-random and the branch lengths vary according to the number of sites and to
-differences in rates among branches. Each replicate is dated with the
-least-squares method (LSD2) in IQ-TREE. The topology is the same in all
-replicates. All files are saved to \code{"4.Timetree"}.
+trees. In each replicate, the ages come from one published tree and the
+relationships from one bootstrap tree, both chosen at random. The branch
+lengths vary according to the number of sites and to differences in rates
+among branches. Each replicate is dated with the least-squares method (LSD2)
+in IQ-TREE. All files are saved to \code{"4.Timetree"}.
 }
 \examples{
 \dontrun{
