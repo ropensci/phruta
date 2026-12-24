@@ -10,22 +10,30 @@ acc.retrieve(
   gene = NULL,
   speciesLevel = FALSE,
   npar = 2,
-  nSearchesBatch = 499
+  nSearchesBatch = 499,
+  gene.name = gene[1],
+  maxSeqs = Inf
 )
 }
 \arguments{
-\item{organism}{The name of a single taxon (character).}
+\item{organism}{The name of one or more taxa. All of them are included in the same
+search (character).}
 
 \item{acc.num}{Logical indicating whether the \code{organism}
 is actually a vector or accession numbers.}
 
-\item{gene}{The name of a single gene region (character; optional).}
+\item{gene}{The name of a single gene region, or several names of the same region
+(character; optional).}
 
 \item{speciesLevel}{Whether the result should be a species-level dataset (logical).}
 
 \item{npar}{Number of parallel searches (the default is probably the best option).}
 
 \item{nSearchesBatch}{Number of searches per batch}
+
+\item{gene.name}{Name of the gene region in the results (character).}
+
+\item{maxSeqs}{Maximum number of sequences to list (numeric).}
 }
 \value{
 This function returns an object of class \code{data.frame} that

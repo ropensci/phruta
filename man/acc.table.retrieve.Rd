@@ -10,7 +10,9 @@ acc.table.retrieve(
   genes = NULL,
   speciesLevel = NULL,
   npar = 2,
-  nSearchesBatch = 499
+  nSearchesBatch = 499,
+  combine = FALSE,
+  maxSeqs = Inf
 )
 }
 \arguments{
@@ -20,13 +22,19 @@ the name of a clade (e.g. Apis) or the code in NCBI (e.g. txid7459).}
 \item{species}{A vector of species names (logical). Note that this can either be
 the name of a clade (e.g. Apis) or the code in NCBI (e.g. txid7459).}
 
-\item{genes}{A vector of gene names (character; optional).}
+\item{genes}{A vector of gene names (character), or a named list with several names
+for each gene. The names of the list are used in the results.}
 
 \item{speciesLevel}{Whether the result should be a species-level dataset (logical).}
 
 \item{npar}{Number of parallel searches (the default is probably the best option).}
 
 \item{nSearchesBatch}{Number of searches per batch}
+
+\item{combine}{Whether all the clades and species are included in the same search
+(logical). This is faster for many clades.}
+
+\item{maxSeqs}{Maximum number of sequences to list for each search (numeric).}
 }
 \value{
 This function returns an object of class \code{data.frame} that
@@ -56,6 +64,12 @@ acc.table.retrieve(
             "PNOC","RAG1a","RAG1b","RAG2",
             "TTN","TYR1","VWF"),
  speciesLevel = FALSE
+)
+
+acc.table.retrieve(
+ clades  = c('Felis', 'Vulpes', 'Phoca'),
+ genes   = list(COI = c("COI", "COX1"), CYTB = c("cytb", "cytochrome b")),
+ speciesLevel = FALSE, combine = TRUE
 )
 }
 }

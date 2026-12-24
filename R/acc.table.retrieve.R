@@ -8,10 +8,14 @@
 #'               the name of a clade (e.g. Apis) or the code in NCBI (e.g. txid7459).
 #' @param species A vector of species names (logical). Note that this can either be
 #'               the name of a clade (e.g. Apis) or the code in NCBI (e.g. txid7459).
-#' @param genes A vector of gene names (character; optional).
+#' @param genes A vector of gene names (character), or a named list with several names
+#'              for each gene. The names of the list are used in the results.
 #' @param speciesLevel Whether the result should be a species-level dataset (logical).
 #' @param npar Number of parallel searches (the default is probably the best option).
 #' @param nSearchesBatch Number of searches per batch
+#' @param combine Whether all the clades and species are included in the same search
+#'                (logical). This is faster for many clades.
+#' @param maxSeqs Maximum number of sequences to list for each search (numeric).
 #'
 #' @return This function returns an object of class \code{data.frame} that
 #'        includes the following columns. First, \code{Species} with the 
@@ -44,6 +48,12 @@
 #'             "TTN","TYR1","VWF"),
 #'  speciesLevel = FALSE
 #' )
+#'
+#' acc.table.retrieve(
+#'  clades  = c('Felis', 'Vulpes', 'Phoca'),
+#'  genes   = list(COI = c("COI", "COX1"), CYTB = c("cytb", "cytochrome b")),
+#'  speciesLevel = FALSE, combine = TRUE
+#' )
 #' }
 #' @export
 
@@ -53,16 +63,22 @@ acc.table.retrieve <- function(clades = NULL,
                                genes = NULL,
                                speciesLevel = NULL,
                                npar = 2,
-                               nSearchesBatch = 499){
+                               nSearchesBatch = 499,
+                               combine = FALSE,
+                               maxSeqs = Inf){
 
-  fullTerms <- expand.grid(c(clades,species), genes, stringsAsFactors = FALSE)
+  if (!is.list(genes)) names(genes) <- genes
+  organisms <- if (combine) list(c(clades, species)) else as.list(c(clades, species))
+  fullTerms <- expand.grid(seq_along(organisms), seq_along(genes))
   fullSearch <-
     Map(acc.retrieve,
-        organism = fullTerms[,1],
-        gene = fullTerms[,2],
+        organism = organisms[fullTerms[,1]],
+        gene = genes[fullTerms[,2]],
         speciesLevel = speciesLevel,
         npar = npar,
-        nSearchesBatch = nSearchesBatch)
+        nSearchesBatch = nSearchesBatch,
+        gene.name = names(genes)[fullTerms[,2]],
+        maxSeqs = maxSeqs)
 if(length(fullSearch) >0){
   fullSearch.df <- do.call(rbind.data.frame, fullSearch)
   row.names(fullSearch.df) <- NULL

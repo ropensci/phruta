@@ -4,13 +4,17 @@
 #' is useful for exploring the gene-, population-, and species-level sampling
 #' in genbank.
 #'
-#' @param organism The name of a single taxon (character).
+#' @param organism The name of one or more taxa. All of them are included in the same
+#'                 search (character).
 #' @param acc.num Logical indicating whether the \code{organism}
 #'                is actually a vector or accession numbers.
-#' @param gene The name of a single gene region (character; optional).
+#' @param gene The name of a single gene region, or several names of the same region
+#'             (character; optional).
 #' @param speciesLevel Whether the result should be a species-level dataset (logical).
 #' @param npar Number of parallel searches (the default is probably the best option).
 #' @param nSearchesBatch Number of searches per batch
+#' @param gene.name Name of the gene region in the results (character).
+#' @param maxSeqs Maximum number of sequences to list (numeric).
 #'
 #' @return This function returns an object of class \code{data.frame} that
 #'        includes the following columns. First, \code{Species} with the 
@@ -40,7 +44,9 @@ acc.retrieve <- function(organism,
                          gene=NULL,
                          speciesLevel=FALSE,
                          npar = 2,
-                         nSearchesBatch = 499){
+                         nSearchesBatch = 499,
+                         gene.name = gene[1],
+                         maxSeqs = Inf){
 
   if (is.null(gene) & speciesLevel ) {stop("\nPlease provide the name of a gene region or disable the species-level filtering")}
 
@@ -70,7 +76,9 @@ acc.retrieve <- function(organism,
 
 
   if (!acc.num) {
-  base.search <- esearch(term = paste0(organism,"[orgn] ", if (!is.null(gene)) {paste0("and " ,gene, "[TITL] ")},
+  organisms <- paste0("(", paste0(organism, "[orgn]", collapse = " OR "), ") ")
+  titles <- if (!is.null(gene)) paste0("AND (", paste0(gene, "[TITL]", collapse = " OR "), ") ")
+  base.search <- esearch(term = paste0(organisms, titles,
                                        "NOT sp NOT unverified NOT genome NOT aff NOT cf NOT predicted NOT TSA NOT EST"),
                          db = 'nuccore', usehistory = TRUE)
   }else{
@@ -84,15 +92,16 @@ acc.retrieve <- function(organism,
 
   if (count > 0) {
     if (!acc.num) {
-    message("\nSequences found for gene ", gene, " and organism ", organism)
+    message("\nSequences found for gene ", gene.name, " and organism ",
+            paste(organism, collapse = ", "))
     }
 
     sys <- Sys.info()["sysname"]
 
     by = nSearchesBatch
-    cuts <- seq(0, count - 1, by)
+    cuts <- seq(0, min(count, maxSeqs) - 1, by)
 
-    if(sys == "Darwin"){
+    if(sys == "Darwin" && length(cuts) > 1){
 
     cl <- makeCluster(npar, type = "SOCK")
     registerDoSNOW(cl)
@@ -115,13 +124,13 @@ acc.retrieve <- function(organism,
       AccDS <- do.call(rbind, AccDS)
     }
 
-    if (NROW(AccDS) < count)
+    if (NROW(AccDS) < min(count, maxSeqs))
       warning("Only ", NROW(AccDS), " of ", count, " sequences were retrieved for ",
-              gene, " and ", paste(organism, collapse = " "))
+              gene.name, " and ", paste(organism, collapse = " "))
 
     Species <- sapply(AccDS[,1], function(z) paste(strsplit(z, " ")[[1]][1:2], collapse = " " ))
     AccDS <- cbind.data.frame(Species, AccDS)
-    if (!is.null(gene)) {AccDS$gene <- gene}
+    if (!is.null(gene)) {AccDS$gene <- gene.name}
     AccDS <- AccDS[, c(setdiff(names(AccDS), "Length"), "Length")]
     row.names(AccDS) <- NULL
 
@@ -133,7 +142,8 @@ acc.retrieve <- function(organism,
 
   }else{
     if (!acc.num) {
-    message("\nNo sequences found for gene ", gene, " and organism ", organism)
+    message("\nNo sequences found for gene ", gene.name, " and organism ",
+            paste(organism, collapse = ", "))
     }
   }
 }

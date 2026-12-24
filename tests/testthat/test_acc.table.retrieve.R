@@ -9,3 +9,15 @@ test_that("Sequence length is in the accession table", {
   expect_true(all(grepl("\\.[0-9]+$", acc$AccVersion)))
   expect_equal(sub("\\.[0-9]+$", "", acc$AccVersion), as.character(acc$Acc))
 })
+
+test_that("Several gene names and clades can be combined", {
+  skip_if_offline()
+  skip_on_ci()
+  one <- acc.table.retrieve(species = c("Phoca largha", "Phoca vitulina"),
+                            genes = c("cytb", "cytochrome b"), speciesLevel = FALSE)
+  all <- acc.table.retrieve(species = c("Phoca largha", "Phoca vitulina"),
+                            genes = list(CYTB = c("cytb", "cytochrome b")),
+                            speciesLevel = FALSE, combine = TRUE)
+  expect_setequal(all$Acc, one$Acc)
+  expect_equal(unique(all$gene), "CYTB")
+})
