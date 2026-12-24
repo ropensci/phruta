@@ -50,7 +50,8 @@ This function returns an object of class `data.frame` that includes the
 following columns. First, `Species` with the species name listed in
 GenBank. Second, `Ti` including the title of the accession in GenBank.
 Third, `Acc` listing the accession number. Fourth, `gene` including the
-name of the target gene.
+name of the target gene. Fifth, `Length` with the sequence length in
+base pairs.
 
 ## Examples
 

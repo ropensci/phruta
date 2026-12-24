@@ -1,5 +1,18 @@
 # Changelog
 
+## `phruta` 0.2.0
+
+- sq.curate() accepts a taxonomy table with the new taxonomy argument.
+- acc.table.retrieve() returns the sequence length in the Length column.
+
+## phruta 0.1.5
+
+- sq.curate() works again with rgbif 3.9.0 and later. Species names now
+  follow the Catalogue of Life when using a recent rgbif.
+- Fixed sq.curate(), which did not always remove outliers or species
+  outside filterTaxonomicCriteria.
+- removeOutliers is now FALSE by default.
+
 ## `phruta` 0.1.4
 
 - Fixed a bug in

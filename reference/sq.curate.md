@@ -19,10 +19,11 @@ sq.curate(
   kingdom = NULL,
   folder = "0.Sequences",
   sqs.object = NULL,
-  removeOutliers = TRUE,
+  removeOutliers = FALSE,
   minSeqs = 5,
   threshold = 0.05,
-  ranks = c("kingdom", "phylum", "class", "order", "family", "genus", "species")
+  ranks = c("kingdom", "phylum", "class", "order", "family", "genus", "species"),
+  taxonomy = NULL
 )
 ```
 
@@ -80,6 +81,12 @@ sq.curate(
 
   The taxonomic ranks used to examine the taxonomy of the species in the
   `0.Sequences` folder.
+
+- taxonomy:
+
+  Optional `data.frame` used instead of `database`, with a `name` column
+  (names in the sequences) and one column per rank in `ranks`. Species
+  without an accepted name are removed.
 
 ## Value
 
