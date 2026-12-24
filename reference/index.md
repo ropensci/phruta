@@ -34,8 +34,6 @@ Functions for inferring and exploring phylogenetic trees
   : Tree inference under RAxML
 - [`tree.dating()`](https://ropensci.github.io/phruta/reference/tree.dating.md)
   : Tree dating under treePL or
-- [`tree.dating.iqtree()`](https://ropensci.github.io/phruta/reference/tree.dating.iqtree.md)
-  : Tree dating with IQ-TREE
 - [`tree.iqtree()`](https://ropensci.github.io/phruta/reference/tree.iqtree.md)
   : Tree inference with IQ-TREE
 - [`tree.raxml()`](https://ropensci.github.io/phruta/reference/tree.raxml.md)
