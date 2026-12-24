@@ -16,11 +16,12 @@
 Source:
 [`inst/CITATION`](https://github.com/ropensci/phruta/blob/main/inst/CITATION)
 
-Román-Palacios, C. (2021). The phruta R package: Phylogenetic
-Reconstruction and Time-dating.
+Román‐Palacios, C. (2023). The phruta r package: Increasing access,
+reproducibility and transparency in phylogenetic analyses. Methods in
+Ecology and Evolution, 14(9), 2284-2299.
 
     @Misc{,
       title = {The phruta R package: Phylogenetic Reconstruction and Time-dating},
       author = {Cristian Román-Palacios},
-      year = {2021},
+      year = {2023},
     }
