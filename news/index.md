@@ -1,5 +1,21 @@
 # Changelog
 
+## phruta 0.5.0
+
+New function
+[`tree.dating.sample()`](https://ropensci.github.io/phruta/reference/tree.dating.sample.md)
+dates a tree with ages from published trees and returns a set of dated
+trees.
+
+## phruta 0.4.0
+
+New function
+[`tree.dating.iqtree()`](https://ropensci.github.io/phruta/reference/tree.dating.iqtree.md)
+dates the tree from
+[`tree.iqtree()`](https://ropensci.github.io/phruta/reference/tree.iqtree.md)
+with least-squares dating, using a table of calibrations with their
+sources.
+
 ## phruta 0.3.0
 
 - New function tree.iqtree() infers the combined tree, the gene trees

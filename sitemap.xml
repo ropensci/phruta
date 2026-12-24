@@ -30,6 +30,8 @@
 <url><loc>https://ropensci.github.io/phruta/reference/taxonomy.retrieve.html</loc></url>
 <url><loc>https://ropensci.github.io/phruta/reference/tree.constraint.html</loc></url>
 <url><loc>https://ropensci.github.io/phruta/reference/tree.dating.html</loc></url>
+<url><loc>https://ropensci.github.io/phruta/reference/tree.dating.iqtree.html</loc></url>
+<url><loc>https://ropensci.github.io/phruta/reference/tree.dating.sample.html</loc></url>
 <url><loc>https://ropensci.github.io/phruta/reference/tree.iqtree.html</loc></url>
 <url><loc>https://ropensci.github.io/phruta/reference/tree.raxml.html</loc></url>
 <url><loc>https://ropensci.github.io/phruta/reference/tree.roguetaxa.html</loc></url>
