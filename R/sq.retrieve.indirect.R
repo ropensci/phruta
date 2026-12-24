@@ -44,7 +44,7 @@ sq.retrieve.indirect <- function(acc.table, download.sqs = FALSE){
     acc.table.sub <- acc.table[acc.table$gene == x,]
     seqs <- read.GenBank(acc.table.sub$Acc, species.names = TRUE)
 
-    names(seqs) <- paste0(names(seqs), " ", acc.table.sub$Species)
+    names(seqs) <- paste0(names(seqs), " ", acc.table.sub$Species[match(names(seqs), acc.table.sub$Acc)])
 
     
     if (download.sqs) {

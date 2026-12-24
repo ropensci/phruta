@@ -1,3 +1,7 @@
+# phruta 0.3.0
+- New function tree.iqtree() infers the combined tree, the gene trees and gene concordance factors with IQ-TREE.
+- sq.retrieve.indirect() no longer stops when GenBank fails to return a sequence.
+
 # `phruta` 0.2.0
 - sq.curate() accepts a taxonomy table with the new taxonomy argument.
 - acc.table.retrieve() returns the sequence length in the Length column.
