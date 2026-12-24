@@ -1,3 +1,6 @@
+# phruta 0.5.0
+New function `tree.dating.sample()` dates a tree with ages from published trees and returns a set of dated trees.
+
 # phruta 0.4.0
 New function `tree.dating.iqtree()` dates the tree from `tree.iqtree()` with least-squares dating, using a table of calibrations with their sources.
 

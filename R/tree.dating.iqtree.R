@@ -81,7 +81,8 @@ tree.dating.iqtree <- function(calibrations,
                     c("-p", file.path(folder, "genes"), "-te", tree.file,
                       "-o", paste(outgroup, collapse = ","),
                       "--date", "4.Timetree/calibrations.txt", "--date-tip", 0,
-                      "--date-ci", replicates, "--prefix", "4.Timetree/dated",
+                      "--date-ci", replicates, "--date-options", shQuote("-l -1"),
+                      "--prefix", "4.Timetree/dated",
                       "-T", threads, "-seed", seed))
   if (status != 0) stop("IQ-TREE failed. Please check the log file in 4.Timetree")
 
