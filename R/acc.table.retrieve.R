@@ -17,7 +17,9 @@
 #'        includes the following columns. First, \code{Species} with the 
 #'        species name listed in GenBank. Second, \code{Ti} including the title
 #'        of the accession in GenBank. Third, \code{Acc} listing the accession
-#'        number. Fourth, \code{gene} including the name of the target gene.
+#'        number. Fourth, \code{AccVersion} with the accession number and its
+#'        version. Fifth, \code{gene} including the name of the target gene.
+#'        Sixth, \code{Length} with the length of the sequence.
 #'
 #' @name acc.table.retrieve
 #'

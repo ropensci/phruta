@@ -62,6 +62,7 @@ acc.retrieve <- function(organism,
       xml_data <- XML::xmlToList(doc)
       do.call(rbind.data.frame, lapply(xml_data, function(y){
         cbind.data.frame('Ti' = y[[3]][[1]], "Acc" = y[[2]][[1]],
+                         "AccVersion" = sub(".*\\|([^|]+\\.[0-9]+)\\|.*", "\\1", y[[4]][[1]]),
                          "Length" = as.numeric(y[[10]][[1]]))
       }))
     }, error = function(e){})
