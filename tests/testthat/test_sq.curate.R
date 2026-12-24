@@ -25,5 +25,33 @@ test_that("assuming the function runs x2", {
   expect_error(sq.curate(filterTaxonomicCriteria = "A", kingdom = "animals"))
 })
 
-unlink(list.dirs("."), recursive = TRUE)
+species <- c("Vulpes vulpes", "Vulpes lagopus", "Vulpes zerda", "Vulpes corsac",
+             "Canis lupus", "Canis latrans", "Phoca largha", "Phoca vitulina",
+             "Lynx lynx", "Panthera leo")
 
+set.seed(1)
+base <- sample(c("a", "c", "g", "t"), 300, replace = TRUE)
+seqs <- rep(list(base), length(species))
+seqs[[8]] <- base[101:200]
+names(seqs) <- paste0("AB0000", 11:20, " ", species)
+sqs <- list(COI = ape::as.DNAbin(seqs))
+
+test_that("Outliers are removed", {
+  skip_if_offline()
+  res <- sq.curate(filterTaxonomicCriteria = "Vulpes|Canis|Phoca|Lynx|Panthera",
+                   kingdom = "animals", sqs.object = sqs, removeOutliers = TRUE)
+  kept <- names(res$Sequences$COI$Renamed)
+  expect_false("Phoca_vitulina" %in% kept)
+  expect_true("Vulpes_vulpes" %in% kept)
+})
+
+test_that("Species outside the criteria are removed", {
+  skip_if_offline()
+  res <- sq.curate(filterTaxonomicCriteria = "Vulpes|Canis|Phoca",
+                   kingdom = "animals", sqs.object = sqs, removeOutliers = FALSE)
+  kept <- names(res$Sequences$COI$Renamed)
+  expect_false(any(c("Lynx_lynx", "Panthera_leo") %in% kept))
+  expect_true("Vulpes_vulpes" %in% kept)
+})
+
+unlink(list.dirs("."), recursive = TRUE)

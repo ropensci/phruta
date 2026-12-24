@@ -1,3 +1,8 @@
+# phruta 0.1.5
+- sq.curate() works again with rgbif 3.9.0 and later. Species names now follow the Catalogue of Life when using a recent rgbif.
+- Fixed sq.curate(), which did not always remove outliers or species outside filterTaxonomicCriteria.
+- removeOutliers is now FALSE by default.
+
 # `phruta` 0.1.4
 
 - Fixed a bug in `sq.retrieve.direct()` where a failed sequence search (caught by `tryCatch`) could crash the function with an "argument is of length zero" error instead of just skipping that search.

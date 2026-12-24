@@ -16,7 +16,7 @@
 #'                options: "animals" or "plants."
 #' @param ranks Taxonomic ranks to retrieve from the target species.
 #'
-#' @importFrom rgbif name_backbone name_usage
+#' @importFrom rgbif name_backbone
 #' @importFrom taxize classification
 #' @importFrom pbapply pblapply
 #'
@@ -49,8 +49,8 @@ taxonomy.retrieve <-
                "family",
                "genus",
                "species")) {
-
-
+    
+    
     if (database != "gbif") {
       taxo <- classification(species_names, db = database, rows = 1)
       invisible(Taxonomy_species <-
@@ -71,27 +71,9 @@ taxonomy.retrieve <-
       Taxonomy_species
     } else {
       ## If animals and plants
-      gbifkey <-
-        lapply(species_names, function(x)
-          name_backbone(name = x, kingdom = kingdom))
-      keys <- pblapply(seq_along(gbifkey), function(x) {
-        if (
-          as.character(gbifkey[[x]][which(names(gbifkey[[x]])
-                                          == "matchType")]) == "NONE") {
-          0
-        } else {
-          if (length(which(names(gbifkey[[x]]) == "acceptedUsageKey")) == 0) {
-            as.character(gbifkey[[x]][which(names(gbifkey[[x]]) == "usageKey")])
-          } else {
-            as.character(gbifkey[[x]][which(names(gbifkey[[x]])
-                                            == "acceptedUsageKey")])
-          }
-        }
-      })
-
       gbif_taxonomy <-
-        lapply(unlist(keys), function(x)
-          as.data.frame(name_usage(key = x)$data))
+        pblapply(species_names, function(x)
+          as.data.frame(name_backbone(name = x, kingdom = kingdom)))
       Taxonomy_species <-
         lapply(seq_along(gbif_taxonomy), function(y) {
           sub1 <- gbif_taxonomy[[y]]
