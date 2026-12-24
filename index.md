@@ -133,6 +133,17 @@ Please check the following
 [link](https://docs.brew.sh/Homebrew-on-Linux)) if you’re interested in
 running `brew` from Windows and Linux.
 
+## Installing IQ-TREE
+
+[`tree.iqtree()`](https://ropensci.github.io/phruta/reference/tree.iqtree.md)
+needs IQ-TREE 3. Download it from the official website, and then check
+that `R` can find it:
+
+    Sys.which("iqtree3")
+
+If the result is empty, use the full path to the program in the
+iqtree_exec argument.
+
 ## Running `phruta` from `Rstudio` while using `MacOS`?
 
 Only if you’re interested in running phylogenetic analyses, please make

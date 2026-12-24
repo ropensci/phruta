@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="index.html">phruta</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -132,6 +132,13 @@
 <p>Second, you can use homebrew to install <code>treePL</code> (Windows, MacOS, and Linux), thanks to Jonathan Chang.</p>
 <p><code>{bash eval = F} brew install brewsci/bio/treepl</code></p>
 <p>Please check the following <a href="https://docs.brew.sh/Homebrew-on-Linux" class="external-link">link</a>) if you’re interested in running <code>brew</code> from Windows and Linux.</p>
+</div>
+<div class="section level2">
+<h2 id="installing-iq-tree">Installing IQ-TREE<a class="anchor" aria-label="anchor" href="#installing-iq-tree"></a>
+</h2>
+<p><code><a href="reference/tree.iqtree.html">tree.iqtree()</a></code> needs IQ-TREE 3. Download it from the official website, and then check that <code>R</code> can find it:</p>
+<pre><code><span><span class="fu"><a href="https://rdrr.io/r/base/Sys.which.html" class="external-link">Sys.which</a></span><span class="op">(</span><span class="st">"iqtree3"</span><span class="op">)</span></span></code></pre>
+<p>If the result is empty, use the full path to the program in the iqtree_exec argument.</p>
 </div>
 <div class="section level2">
 <h2 id="running-phruta-from-rstudio-while-using-macos">Running <code>phruta</code> from <code>Rstudio</code> while using <code>MacOS</code>?<a class="anchor" aria-label="anchor" href="#running-phruta-from-rstudio-while-using-macos"></a>

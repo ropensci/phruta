@@ -1,5 +1,21 @@
 # Changelog
 
+## phruta 0.4.0
+
+New function
+[`tree.dating.iqtree()`](https://ropensci.github.io/phruta/reference/tree.dating.iqtree.md)
+dates the tree from
+[`tree.iqtree()`](https://ropensci.github.io/phruta/reference/tree.iqtree.md)
+with least-squares dating, using a table of calibrations with their
+sources.
+
+## phruta 0.3.0
+
+- New function tree.iqtree() infers the combined tree, the gene trees
+  and gene concordance factors with IQ-TREE.
+- sq.retrieve.indirect() no longer stops when GenBank fails to return a
+  sequence.
+
 ## `phruta` 0.2.0
 
 - sq.curate() accepts a taxonomy table with the new taxonomy argument.
