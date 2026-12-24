@@ -1,5 +1,12 @@
 # Changelog
 
+## phruta 0.6.1
+
+- acc.table.retrieve() accepts several names for the same gene, combines
+  clades in one search with combine, and limits the number of sequences
+  with maxSeqs.
+- Small searches are faster on Mac.
+
 ## phruta 0.5.0
 
 New function

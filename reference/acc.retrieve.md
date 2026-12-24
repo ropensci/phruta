@@ -13,7 +13,9 @@ acc.retrieve(
   gene = NULL,
   speciesLevel = FALSE,
   npar = 2,
-  nSearchesBatch = 499
+  nSearchesBatch = 499,
+  gene.name = gene[1],
+  maxSeqs = Inf
 )
 ```
 
@@ -21,7 +23,8 @@ acc.retrieve(
 
 - organism:
 
-  The name of a single taxon (character).
+  The name of one or more taxa. All of them are included in the same
+  search (character).
 
 - acc.num:
 
@@ -30,7 +33,8 @@ acc.retrieve(
 
 - gene:
 
-  The name of a single gene region (character; optional).
+  The name of a single gene region, or several names of the same region
+  (character; optional).
 
 - speciesLevel:
 
@@ -43,6 +47,14 @@ acc.retrieve(
 - nSearchesBatch:
 
   Number of searches per batch
+
+- gene.name:
+
+  Name of the gene region in the results (character).
+
+- maxSeqs:
+
+  Maximum number of sequences to list (numeric).
 
 ## Value
 

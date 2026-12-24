@@ -11,7 +11,7 @@ in genbank."><meta property="og:image" content="https://ropensci.github.io/phrut
 
     <a class="navbar-brand me-2" href="../index.html">phruta</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -53,7 +53,9 @@ in genbank.</p>
 <span>  gene <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  speciesLevel <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  npar <span class="op">=</span> <span class="fl">2</span>,</span>
-<span>  nSearchesBatch <span class="op">=</span> <span class="fl">499</span></span>
+<span>  nSearchesBatch <span class="op">=</span> <span class="fl">499</span>,</span>
+<span>  gene.name <span class="op">=</span> <span class="va">gene</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>,</span>
+<span>  maxSeqs <span class="op">=</span> <span class="cn">Inf</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -62,7 +64,8 @@ in genbank.</p>
 
 
 <dl><dt id="arg-organism">organism<a class="anchor" aria-label="anchor" href="#arg-organism"></a></dt>
-<dd><p>The name of a single taxon (character).</p></dd>
+<dd><p>The name of one or more taxa. All of them are included in the same
+search (character).</p></dd>
 
 
 <dt id="arg-acc-num">acc.num<a class="anchor" aria-label="anchor" href="#arg-acc-num"></a></dt>
@@ -71,7 +74,8 @@ is actually a vector or accession numbers.</p></dd>
 
 
 <dt id="arg-gene">gene<a class="anchor" aria-label="anchor" href="#arg-gene"></a></dt>
-<dd><p>The name of a single gene region (character; optional).</p></dd>
+<dd><p>The name of a single gene region, or several names of the same region
+(character; optional).</p></dd>
 
 
 <dt id="arg-specieslevel">speciesLevel<a class="anchor" aria-label="anchor" href="#arg-specieslevel"></a></dt>
@@ -84,6 +88,14 @@ is actually a vector or accession numbers.</p></dd>
 
 <dt id="arg-nsearchesbatch">nSearchesBatch<a class="anchor" aria-label="anchor" href="#arg-nsearchesbatch"></a></dt>
 <dd><p>Number of searches per batch</p></dd>
+
+
+<dt id="arg-gene-name">gene.name<a class="anchor" aria-label="anchor" href="#arg-gene-name"></a></dt>
+<dd><p>Name of the gene region in the results (character).</p></dd>
+
+
+<dt id="arg-maxseqs">maxSeqs<a class="anchor" aria-label="anchor" href="#arg-maxseqs"></a></dt>
+<dd><p>Maximum number of sequences to list (numeric).</p></dd>
 
 </dl></div>
     <div class="section level2">
