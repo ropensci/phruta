@@ -1,7 +1,5 @@
 # The `phruta` `R` package
 
-[![Codecov test
-coverage](https://codecov.io/gh/ropensci/phruta/branch/main/graph/badge.svg)](https://codecov.io/gh/ropensci/phruta?branch=main)
 [![R-CMD-check](https://github.com/ropensci/phruta/workflows/R-CMD-check/badge.svg)](https://github.com/ropensci/phruta/actions)
 [![](https://img.shields.io/badge/lifecycle-maturing-blue.svg)](https://lifecycle.r-lib.org/articles/stages.html#maturing)  
 [![](https://img.shields.io/github/languages/code-size/ropensci/phruta.svg)](https://github.com/ropensci/phruta)
@@ -69,20 +67,14 @@ Alternatively, you can install `phruta` using:
     install.packages("phruta", repos = "https://ropensci.r-universe.dev")
 
 Please make sure that the `R` packages `msa`, `DECIPHER`, `Biostrings`,
-and `odseq` are correctly installed. If you are interested in using the
-development version of `phruta`, please install it using the following
-code:
-
-    library(devtools)
-    install_github("ropensci/phruta", ref = "dev")
+and `odseq` are correctly installed.
 
 ## Running `phruta` from shiny
 
 I have constructed a shiny app that hosts `phruta` and enables users to
 run the basic functions in a less-code intensive environment. The app,
 `salphycon` is currently available in the following [GitHub
-repo](https://github.com/cromanpa94/salphycon). The shiny app will be
-live at some point in 2023.
+repo](https://github.com/datadiversitylab/salphycon).
 
 ## Installing RAxML 
 
