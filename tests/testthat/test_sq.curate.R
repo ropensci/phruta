@@ -69,6 +69,16 @@ test_that("A taxonomy table can be used", {
   expect_false(any(c("Vulpes_vulpes", "Vulpes_zerda") %in% kept))
 })
 
+test_that("Each synonym gets its own accepted name", {
+  synonyms <- taxonomy
+  synonyms$species <- species
+  synonyms$species[c(1, 5)] <- c("Vulpes accepted", "Canis accepted")
+  res <- sq.curate(filterTaxonomicCriteria = "Vulpes|Canis|Phoca|Lynx|Panthera",
+                   sqs.object = sqs, taxonomy = synonyms)
+  kept <- names(res$Sequences$COI$Renamed)
+  expect_equal(kept, sub(" ", "_", synonyms$species))
+})
+
 test_that("The taxonomy table has the right columns", {
   expect_error(sq.curate(filterTaxonomicCriteria = "Vulpes", sqs.object = sqs,
                          taxonomy = taxonomy[, -1]), "name column")

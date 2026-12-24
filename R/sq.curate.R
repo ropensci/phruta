@@ -181,8 +181,9 @@ sq.curate <- function(filterTaxonomicCriteria = NULL,
 
         renamed <- ta.cu
         if (nrow(core$toRename) > 0) {
-          newNames <- ifelse(newNames %in% core$toRename$originalSpeciesName,
-                             core$toRename$species_names, newNames)
+          accepted <- core$toRename$species_names[
+            match(newNames, core$toRename$originalSpeciesName)]
+          newNames <- ifelse(is.na(accepted), newNames, accepted)
         }
         names(renamed) <- newNames
         renamed <- renamed[!duplicated(names(renamed))]
@@ -252,8 +253,9 @@ sq.curate <- function(filterTaxonomicCriteria = NULL,
 
         renamed <- ta.cu
         if (nrow(core$toRename) > 0) {
-          newNames <- ifelse(newNames %in% core$toRename$originalSpeciesName,
-                             core$toRename$species_names, newNames)
+          accepted <- core$toRename$species_names[
+            match(newNames, core$toRename$originalSpeciesName)]
+          newNames <- ifelse(is.na(accepted), newNames, accepted)
         }
         names(renamed) <- newNames
         renamed <- renamed[!duplicated(names(renamed))]

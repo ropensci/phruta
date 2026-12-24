@@ -111,7 +111,7 @@ gene.sampling.retrieve <- function(organism,
 
     sys <- Sys.info()["sysname"]
     by = nSearchesBatch
-    cuts <- seq(1, count, by)
+    cuts <- seq(0, count - 1, by)
 
     if(sys == "Darwin"){
     cl <- makeCluster(npar, type = "SOCK")

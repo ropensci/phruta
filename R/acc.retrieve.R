@@ -89,7 +89,7 @@ acc.retrieve <- function(organism,
     sys <- Sys.info()["sysname"]
 
     by = nSearchesBatch
-    cuts <- seq(1, count, by)
+    cuts <- seq(0, count - 1, by)
 
     if(sys == "Darwin"){
 
@@ -113,6 +113,10 @@ acc.retrieve <- function(organism,
         )})
       AccDS <- do.call(rbind, AccDS)
     }
+
+    if (NROW(AccDS) < count)
+      warning("Only ", NROW(AccDS), " of ", count, " sequences were retrieved for ",
+              gene, " and ", paste(organism, collapse = " "))
 
     Species <- sapply(AccDS[,1], function(z) paste(strsplit(z, " ")[[1]][1:2], collapse = " " ))
     AccDS <- cbind.data.frame(Species, AccDS)
